@@ -1,0 +1,82 @@
+/* 1. Основные настройки страницы */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #546F68; }
+body { overflow-x: hidden; }
+.poster { width: 100%; aspect-ratio: 1440 / 2557; overflow: hidden; }
+.poster-svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.canvas, .layout { transform-origin: 0 0; }
+.layout { transform: var(--desktop, none); }
+.mobile-only { display: none; }
+
+/* 2. Небо и заголовок */
+.draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.5s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.cloud { animation: cloud-drift 19s ease-in-out infinite alternate; }
+.cloud-2 { animation-duration: 24s; animation-direction: alternate-reverse; }
+.cloud-3 { animation-duration: 16s; }
+.cloud-4 { animation-duration: 22s; animation-direction: alternate-reverse; }
+@keyframes cloud-drift { from { transform: translateX(-8px); } to { transform: translateX(24px); } }
+.birds { animation: fly 11s linear infinite; }
+@keyframes fly { from { transform: translate(-160px, 30px); } to { transform: translate(1510px, -50px); } }
+
+/* 3. Город */
+.light-window { animation: glow var(--duration) var(--delay) ease-in-out infinite; }
+@keyframes glow { 0%, 15%, 100% { opacity: 0; } 55%, 75% { opacity: 1; } }
+.mobile-light { animation: mobile-glow var(--duration) var(--delay) ease-in-out infinite; }
+@keyframes mobile-glow { 0%, 20%, 100% { fill: var(--off); } 55%, 75% { fill: #FFD67D; } }
+.falling-leaf { animation: fall var(--duration) var(--delay) linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fall {
+    0% { opacity: 0; transform: translate(0, -30px) rotate(0deg); }
+    15%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(55px, 190px) rotate(280deg); }
+}
+
+/* 4. Остановка */
+.bag { animation: bag-sway 3s ease-in-out infinite alternate; }
+@keyframes bag-sway { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+.newspaper { animation: paper-rustle 2.5s ease-in-out infinite; }
+@keyframes paper-rustle { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-2deg) skewY(1deg); } 65% { transform: rotate(2deg); } }
+.sign { cursor: pointer; }
+.sign:hover, .sign:active { animation: sign-sway .8s ease-in-out infinite; }
+@keyframes sign-sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+
+/* 5. Билеты */
+.ticket-zone { cursor: pointer; outline: none; }
+.ticket-track { animation: ticket-move 15s linear infinite; }
+.ticket-zone:hover .ticket-track, .ticket-zone:active .ticket-track, .ticket-zone:focus-visible .ticket-track { animation-play-state: paused; }
+@keyframes ticket-move { to { transform: translateX(-1338px); } }
+
+/* 6. Автобус */
+.landscape-track { animation: landscape-move var(--duration) linear infinite; }
+@keyframes landscape-move { to { transform: translateX(var(--travel)); } }
+.handle { animation: handle-sway 2s ease-in-out infinite alternate; }
+@keyframes handle-sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.lamp { animation: lamp-flicker 5s var(--delay, 0s) ease-in-out infinite; }
+@keyframes lamp-flicker { 0%, 100% { opacity: 1; } 48% { opacity: .8; } 52% { opacity: .95; } 55% { opacity: .72; } 62% { opacity: 1; } }
+.bus-body { animation: bus-bounce 1.5s ease-in-out infinite; }
+@keyframes bus-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+/* 7. Колесо и дорога */
+.wheel { animation: wheel-spin 3s linear infinite; }
+@keyframes wheel-spin { to { transform: rotate(360deg); } }
+.road-track { animation: road-move 5s linear infinite; }
+@keyframes road-move { to { transform: translateX(var(--travel)); } }
+
+/* 8. Мобильный адаптив. Координаты меняются у общих объектов;
+   для изменённых в Figma фрагментов используются мобильные контуры. */
+@media (max-width: 600px) {
+    .poster { aspect-ratio: 390 / 1440; }
+    .canvas { transform: scale(3.6923076923, 1.7756944444); }
+    .layout { transform: var(--mobile, var(--desktop, none)); }
+    .desktop-only { display: none; }
+    .mobile-only { display: inline; }
+    .birds { animation-duration: 9s; animation-name: fly-mobile; }
+    @keyframes fly-mobile { from { transform: translate(-150px, 10px); } to { transform: translate(830px, -40px); } }
+}
+
+/* Настройка доступности — не заставляем смотреть анимации, если пользователь их отключил. */
+@media (prefers-reduced-motion: reduce) {
+    .poster-svg * { animation: none !important; }
+    .draw-line { stroke-dashoffset: 0; }
+    .birds, .falling-leaf { display: none; }
+}
